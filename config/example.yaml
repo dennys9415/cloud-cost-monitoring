@@ -1,0 +1,80 @@
+# Cloud Cost Monitoring Configuration
+
+app:
+  name: "cloud-cost-monitoring"
+  environment: "development"
+  debug: true
+  log_level: "INFO"
+
+database:
+  url: "postgresql://user:password@localhost:5432/cloud_costs"
+  pool_size: 10
+  max_overflow: 20
+
+cloud_providers:
+  aws:
+    enabled: true
+    access_key_id: "${AWS_ACCESS_KEY_ID}"
+    secret_access_key: "${AWS_SECRET_ACCESS_KEY}"
+    regions:
+      - "us-east-1"
+      - "us-west-2"
+      - "eu-west-1"
+  
+  azure:
+    enabled: false
+    tenant_id: "${AZURE_TENANT_ID}"
+    client_id: "${AZURE_CLIENT_ID}"
+    client_secret: "${AZURE_CLIENT_SECRET}"
+    subscription_id: "${AZURE_SUBSCRIPTION_ID}"
+  
+  gcp:
+    enabled: false
+    project_id: "${GCP_PROJECT_ID}"
+    credentials_file: "${GCP_CREDENTIALS_FILE}"
+
+alerting:
+  enabled: true
+  budgets:
+    aws:
+      monthly: 1000.0
+    azure:
+      monthly: 500.0
+    gcp:
+      monthly: 300.0
+  providers:
+    email:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      smtp_port: 587
+      username: "${EMAIL_USERNAME}"
+      password: "${EMAIL_PASSWORD}"
+      to_emails:
+        - "admin@example.com"
+    slack:
+      enabled: false
+      webhook_url: "${SLACK_WEBHOOK_URL}"
+      channel: "#cost-alerts"
+    webhook:
+      enabled: false
+      url: "${ALERT_WEBHOOK_URL}"
+      headers:
+        Authorization: "Bearer ${WEBHOOK_TOKEN}"
+
+scheduling:
+  cost_collection: "0 2 * * *"  # Daily at 2 AM
+  report_generation: "0 6 * * 1"  # Weekly on Monday at 6 AM
+  alert_check: "0 */4 * * *"  # Every 4 hours
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "https://your-domain.com"
+
+logging:
+  level: "INFO"
+  file: "cloud_cost_monitoring.log"
+  max_size: "100MB"
+  backup_count: 5

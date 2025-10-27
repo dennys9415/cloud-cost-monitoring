@@ -1,0 +1,78 @@
+# Sample configuration for testing
+
+app:
+  name: "cloud-cost-monitoring-test"
+  environment: "test"
+  debug: true
+  log_level: "DEBUG"
+
+database:
+  url: "sqlite:///:memory:"
+  pool_size: 5
+  max_overflow: 10
+
+cloud_providers:
+  aws:
+    enabled: true
+    access_key_id: "test-access-key-id"
+    secret_access_key: "test-secret-access-key"
+    regions:
+      - "us-east-1"
+      - "us-west-2"
+  
+  azure:
+    enabled: true
+    tenant_id: "test-tenant-id"
+    client_id: "test-client-id"
+    client_secret: "test-client-secret"
+    subscription_id: "test-subscription-id"
+  
+  gcp:
+    enabled: true
+    project_id: "test-project-id"
+    credentials_file: "/path/to/test/credentials.json"
+
+alerting:
+  enabled: true
+  budgets:
+    aws:
+      monthly: 1000.0
+    azure:
+      monthly: 500.0
+    gcp:
+      monthly: 300.0
+  providers:
+    email:
+      enabled: false
+      smtp_server: "smtp.test.com"
+      smtp_port: 587
+    slack:
+      enabled: false
+      webhook_url: "https://hooks.slack.com/services/test/test/test"
+    webhook:
+      enabled: false
+      url: "https://test-webhook.com/alerts"
+
+scheduling:
+  cost_collection: "*/5 * * * *"  # Every 5 minutes for testing
+  report_generation: "0 0 * * *"   # Daily at midnight
+  alert_check: "*/10 * * * *"      # Every 10 minutes
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+logging:
+  level: "DEBUG"
+  file: "test_cloud_cost_monitoring.log"
+  max_size: "10MB"
+  backup_count: 3
+
+# Test-specific settings
+test:
+  mock_external_apis: true
+  use_in_memory_db: true
+  generate_sample_data: true

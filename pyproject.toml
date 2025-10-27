@@ -1,0 +1,161 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-cost-monitoring"
+version = "0.1.0"
+description = "Monitor and optimize cloud costs across multiple providers"
+authors = [
+    {name = "Cloud Cost Monitoring Team", email = "support@example.com"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["cloud", "cost", "monitoring", "aws", "azure", "gcp", "finops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: System :: Monitoring",
+    "Topic :: Office/Business :: Financial",
+]
+
+dependencies = [
+    "fastapi>=0.104.1",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+    "boto3>=1.34.0",
+    "azure-identity>=1.15.0",
+    "azure-mgmt-costmanagement>=1.0.0",
+    "google-cloud-billing>=1.11.0",
+    "pandas>=2.1.3",
+    "sqlalchemy>=2.0.23",
+    "alembic>=1.12.1",
+    "psycopg2-binary>=2.9.9",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.3",
+    "pytest-asyncio>=0.21.1",
+    "pytest-cov>=4.1.0",
+    "black>=23.11.0",
+    "flake8>=6.1.0",
+    "mypy>=1.7.1",
+    "pre-commit>=3.5.0",
+    "ipdb>=0.13.13",
+]
+aws = ["boto3>=1.34.0"]
+azure = [
+    "azure-identity>=1.15.0",
+    "azure-mgmt-costmanagement>=1.0.0",
+    "azure-mgmt-subscription>=3.1.1",
+]
+gcp = [
+    "google-cloud-billing>=1.11.0",
+    "google-cloud-bigquery>=3.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/cloud-cost-monitoring"
+Documentation = "https://github.com/your-username/cloud-cost-monitoring/docs"
+Repository = "https://github.com/your-username/cloud-cost-monitoring"
+Issues = "https://github.com/your-username/cloud-cost-monitoring/issues"
+Changelog = "https://github.com/your-username/cloud-cost-monitoring/CHANGELOG.md"
+
+[project.scripts]
+cloud-cost-collect = "cloud_cost_monitoring.scripts.collect_costs:main"
+cloud-cost-reports = "cloud_cost_monitoring.scripts.generate_reports:main"
+cloud-cost-alerts = "cloud_cost_monitoring.scripts.check_alerts:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cloud_cost_monitoring*"]
+
+[tool.setuptools.package-data]
+"cloud_cost_monitoring" = ["config/*.yaml", "templates/*.j2"]
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  | \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "boto3.*",
+    "botocore.*",
+    "azure.*",
+    "google.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--verbose --color=yes --strict-markers --strict-config"
+asyncio_mode = "auto"
+markers = [
+    "unit: unit tests",
+    "integration: integration tests",
+    "slow: slow tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

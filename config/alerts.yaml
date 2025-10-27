@@ -1,0 +1,37 @@
+# Alert Configuration
+
+budget_alerts:
+  - name: "monthly_budget_exceeded"
+    type: "budget"
+    provider: "all"
+    threshold:  # Can be absolute or percentage
+      absolute: 1000.0
+    severity: "high"
+    message: "Monthly budget exceeded for {provider}: ${current_cost} > ${threshold}"
+
+  - name: "daily_spike"
+    type: "anomaly"
+    provider: "all"
+    threshold:
+      percentage: 50  # 50% increase from average
+    severity: "medium"
+    message: "Unusual daily cost spike detected for {provider}: ${current_cost} (avg: ${average_cost})"
+
+service_alerts:
+  - name: "high_cost_service"
+    type: "service"
+    provider: "all"
+    threshold:
+      percentage_of_total: 30  # Service costs more than 30% of total
+    severity: "medium"
+    message: "Service {service_name} costs {percentage}% of total {provider} costs"
+
+region_alerts:
+  - name: "unexpected_region"
+    type: "region"
+    provider: "aws"
+    allowed_regions:
+      - "us-east-1"
+      - "us-west-2"
+    severity: "low"
+    message: "Costs detected in unexpected region: {region}"

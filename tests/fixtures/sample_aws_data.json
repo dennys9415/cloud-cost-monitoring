@@ -1,0 +1,149 @@
+{
+  "ResultsByTime": [
+    {
+      "TimePeriod": {
+        "Start": "2024-01-01",
+        "End": "2024-01-02"
+      },
+      "Total": {
+        "UnblendedCost": {
+          "Amount": "150.50",
+          "Unit": "USD"
+        },
+        "UsageQuantity": {
+          "Amount": "750",
+          "Unit": "Hours"
+        }
+      },
+      "Groups": [
+        {
+          "Keys": ["Amazon Elastic Compute Cloud", "us-east-1"],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "85.25",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "340",
+              "Unit": "Hours"
+            }
+          }
+        },
+        {
+          "Keys": ["Amazon Simple Storage Service", "us-east-1"],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "45.75",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "125",
+              "Unit": "GB-Month"
+            }
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "us-east-1"],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "19.50",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "285",
+              "Unit": "Hours"
+            }
+          }
+        }
+      ],
+      "Estimated": false
+    },
+    {
+      "TimePeriod": {
+        "Start": "2024-01-02",
+        "End": "2024-01-03"
+      },
+      "Total": {
+        "UnblendedCost": {
+          "Amount": "165.75",
+          "Unit": "USD"
+        },
+        "UsageQuantity": {
+          "Amount": "820",
+          "Unit": "Hours"
+        }
+      },
+      "Groups": [
+        {
+          "Keys": ["Amazon Elastic Compute Cloud", "us-east-1"],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "92.40",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "370",
+              "Unit": "Hours"
+            }
+          }
+        },
+        {
+          "Keys": ["Amazon Simple Storage Service", "us-east-1"],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "48.90",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "135",
+              "Unit": "GB-Month"
+            }
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "us-east-1"],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "24.45",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "315",
+              "Unit": "Hours"
+            }
+          }
+        }
+      ],
+      "Estimated": false
+    }
+  ],
+  "DimensionValueAttributes": [
+    {
+      "Value": "Amazon Elastic Compute Cloud",
+      "Attributes": {
+        "description": "Compute Cloud"
+      }
+    },
+    {
+      "Value": "Amazon Simple Storage Service",
+      "Attributes": {
+        "description": "Object Storage"
+      }
+    },
+    {
+      "Value": "Amazon Relational Database Service",
+      "Attributes": {
+        "description": "Managed Database"
+      }
+    }
+  ],
+  "ResponseMetadata": {
+    "RequestId": "test-request-id-12345",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "content-type": "application/x-amz-json-1.1",
+      "date": "Mon, 01 Jan 2024 12:00:00 GMT"
+    },
+    "RetryAttempts": 0
+  }
+}
